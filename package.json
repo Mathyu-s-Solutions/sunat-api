@@ -1,0 +1,64 @@
+{
+  "name": "sunat-api",
+  "version": "0.1.0",
+  "description": "API de SUNAT para Node.js y TypeScript: facturación electrónica (facturas, boletas, notas, guías de remisión), consulta RUC y DNI, tipo de cambio SBS y SIRE. SDK de sunat.mathyusolutions.com (no oficial).",
+  "keywords": [
+    "sunat",
+    "sunat-api",
+    "api-sunat",
+    "facturacion-electronica",
+    "factura-electronica",
+    "boleta",
+    "consulta-ruc",
+    "ruc",
+    "dni",
+    "tipo-de-cambio",
+    "sire",
+    "guia-de-remision",
+    "peru",
+    "sdk"
+  ],
+  "homepage": "https://sunat.mathyusolutions.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mathyu-s-Solutions/sunat-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mathyu-s-Solutions/sunat-api/issues"
+  },
+  "license": "MIT",
+  "author": "Mathyu's Solutions (https://mathyusolutions.com)",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
